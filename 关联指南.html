@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini × ego lite · Mac 安装与关联</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f6;color:#182622;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{margin:0 auto;max-width:820px;padding:52px 34px 48px}
+header{border-bottom:2px solid #183d35;padding-bottom:20px}
+header small{letter-spacing:.11em;font-weight:600;color:#196451}
+h1{letter-spacing:-.04em;font-size:clamp(32px,6vw,48px);line-height:1.2;margin:12px 0}
+h2{font-size:22px;line-height:1.45;margin:0 0 12px}
+p{margin:8px 0}section{position:relative;padding:26px 0 24px 48px;border-bottom:1px solid #d9ded9}
+section>span{position:absolute;top:26px;left:0;background:#173e35;border-radius:50%;color:white;font-weight:600;width:32px;height:32px;line-height:32px;text-align:center}
+a{color:#13614c;text-underline-offset:3px}
+.field{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;background:#fff;border:1px solid #d7e0d9;padding:12px 14px;margin:8px 0;border-radius:10px}
+.field b{font-size:14px;color:#35554b}
+code{font:14px/1.55 ui-monospace,Menlo,monospace}
+.field code{overflow-wrap:anywhere;user-select:all}
+button{cursor:pointer;border:1px solid #b0c6bc;color:#115440;background:#eef6f0;border-radius:7px;padding:7px 12px;font-size:14px;font-weight:500}
+button:hover{background:#dcefe2}
+small,footer{font-size:14px;color:#51665f}
+summary{font-weight:600;cursor:pointer;padding:8px 0}
+details{margin-top:12px}
+footer{margin-top:20px}
+@media(max-width:600px){main{padding:26px 18px}section{padding:24px 0}section>span{top:24px}h2{padding-left:42px;font-size:20px}.field{grid-template-columns:1fr auto}.field b{grid-column:1/-1}}
+@media print{main{padding:0}button{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>MAC 安装指南　 /　 APPLE 芯片 · macOS 15 及以上</small>
+<h1>Gemini × ego lite</h1>
+<p>在 Gemini 桌面版里选中 <strong>@ego-browser</strong>，用一句话操作这台 Mac 上的 ego lite。</p>
+</header>
+<section>
+<span>1</span><h2>双击 Install.command</h2>
+<p>解压整个压缩包，双击同一文件夹里的 <strong>Install.command</strong>。联网下载缺少的应用。已安装的应用会保留。两款应用都没有时约需下载 400 MB。</p>
+<p>按提示完成 ego lite 欢迎页，再登录 Gemini。测试公开网页时可以跳过导入 Chrome 数据。</p>
+<small>脚本不要求管理员密码。若 macOS 提示无法验证此脚本，请先核对来源和脚本内容。也可以从下方两个官网手动安装后继续。</small>
+</section>
+<section>
+<span>2</span><h2>在 Gemini 里关联一次</h2>
+<p>打开 <strong>自定义 → 关联应用 → ＋ 自定义 → 本地 MCP</strong>。如果已关联，直接跳到第 3 步。</p>
+<div class="field"><b>名称</b><code>ego-browser</code><button>复制</button></div>
+<div class="field"><b>说明</b><code>使用本机 ego lite 浏览器打开和操作网页</code><button>复制</button></div>
+<div class="field"><b>命令</b><code>"/Applications/ego lite.app/Contents/Frameworks/ego Framework.framework/Helpers/ego-browser-mcp"</code><button>复制</button></div>
+<p><strong>以安装窗口显示的路径为准。</strong> 如果安装在个人应用程序目录，请在安装窗口输入 <strong>3</strong> 并回车，即可复制该 Mac 的准确命令。保留命令两端的双引号。</p>
+<p>点「继续」，审核工具及权限后确认关联。此服务可以运行本机代码和操作已登录的网页。建议保留操作确认，只在信任此服务并了解范围后授予所需权限。</p>
+</section>
+<section>
+<span>3</span><h2>测试一个公开页面</h2>
+<p>新对话输入 <strong>@ego</strong>，在「关联的应用」中选中 <strong>ego-browser</strong>，再粘贴测试提示词。</p>
+<div class="field"><b>测试</b><code>请只用本机 ego lite 打开 https://example.com/，读取网页标题，完成后关闭本次任务空间。如果工具调用失败，请直接报告错误。</code><button>复制</button></div>
+<p>预期标题为 <strong>Example Domain</strong>。展开执行记录，确认 <strong>Ego Browser → Code run</strong> 成功。脚本的本机检查只验证 MCP 工具能否加载。</p>
+</section>
+<details><summary>看不到「本地 MCP」或启动失败</summary>
+<p>确认使用 Mac 桌面版。也可从「设置 → 个性化智能服务 → 关联的应用 → 管理」进入。不同版本和账号的入口可能不同。</p>
+<p>点「查看日志」。退出码 126 表示程序未能执行，先检查命令、引号和权限。如果出现「Operation not permitted」，完整文件访问选项会扩大服务对文件的访问范围，请按需决定。</p>
+<p>如果 Space open 成功但 Code run 报错 4，确认这台 Mac 已打开 ego lite 并完成初始设置。在新对话中重试。若持续出现系统通信权限错误，请保留日志向应用方反馈。重复安装技能或选择「始终允许」无法解决这类问题。</p>
+</details>
+<details><summary>检查、重复运行和移除</summary>
+<p>在终端进入解压目录，执行 <code>./Install.command --check</code>，可只检查两款应用及本地工具。重复安装会跳过已有的同名应用，需更新时请用应用内的官方更新功能。</p>
+<p>移除关联时，在 Gemini 的「关联应用」中打开 ego-browser，选择「解除关联」。如不再使用新装的应用，退出后在 Finder 中把它们移到废纸篓。脚本不会额外安装后台服务，也不会删除浏览器数据。</p>
+</details>
+<footer>官方下载　<a href="https://gemini.google/mac/">Gemini for Mac</a>　 ·　<a href="https://github.com/citrolabs/ego-lite#quick-start">ego lite</a>　 ·　<a href="https://lite.ego.app/document/zh/docs/custom-agent-harness">本机连接说明</a></footer>
+</main>
+<script>
+for (const button of document.querySelectorAll('button')) {
+  const source = button.previousElementSibling;
+  button.setAttribute('aria-label', '复制' + source.previousElementSibling.textContent);
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = '已复制';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = '按 ⌘C';
+    }
+    setTimeout(() => {button.textContent = '复制'}, 2400);
+  };
+}
+</script>
+</body>
+</html>
